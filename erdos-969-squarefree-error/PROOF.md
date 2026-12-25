@@ -1,6 +1,6 @@
 # Erdős #969 — Explicit Unconditional Squarefree Error Bound via Finite-Sieve Abel Summation
 
-> **Literature note (2026-12-25):** The constant $1.28\sqrt{x} + 16$ proved below is **weaker** than **Moser & MacLeod (1966)** (*Canad. Math. Bull.* 9), who already proved $|E(x)| < \sqrt{x}$ for all $x \ge 1$ and $|E(x)| < \frac{1}{2}\sqrt{x}$ for all $x \ge 8$, and weaker than **Cohen, Dress & El Marraki**. Keep this document strictly as a self-contained elementary exposition — **not** as a novel bound submission.
+> **Literature note:** Stronger explicit constants are established in **Moser & MacLeod (1966)** (*Canad. Math. Bull.* 9: $|E(x)| < \sqrt{x}$ for $x \ge 1$ and $|E(x)| < \frac{1}{2}\sqrt{x}$ for $x \ge 8$) and **Cohen, Dress & El Marraki**. The argument below is provided as a self-contained elementary exposition.
 
 ## Problem Statement
 

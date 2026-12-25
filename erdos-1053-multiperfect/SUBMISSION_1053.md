@@ -34,7 +34,7 @@ New partial results (label: PARTIAL):
    - k == 2 (mod 4) => n = q^e m^2 with q == e == 1 (mod 4);
    - k == 4 (mod 8) => exact 3-case classification via v_2(sigma(p^a)).
 
-How to check: run `python verify_1053.py` (pure Python stdlib, < 0.1 s). It checks the exact Fraction tables, primorial digit count (339 digits), Rosser–Schoenfeld quadratic root bound, v_2(sigma(p^a)) identity for odd p <= 200 and a <= 24, and 7 classical multiply-perfect examples.
+How to check: run `python verify_1053.py` (pure Python stdlib, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos1053.lean` formally proves `geomSum_odd_factor`, `evenGeomSum_mod4`, exact parity/mod-4 lemmas, and `odd_transfer_gt`.
 ```
 
 ## AI attribution (<= 400 chars)

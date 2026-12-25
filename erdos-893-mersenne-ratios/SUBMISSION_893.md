@@ -30,7 +30,7 @@ New partial results (label: PARTIAL, rigorous modulo Bang–Zsigmondy; all finit
 
 3. Theorem 3: For all a >= 0 and odd r >= 1, A(2^a r) >= 2^{(a+1) tau(r) - 1 - 1_{a>=1, 3|r}}.
 
-How to check: run `python verify_893.py` (stdlib only, < 0.1 s). It checks F_5..F_19 divisors (plus F_21, F_23), factors 2^k - 1 from scratch for 1 <= k <= 64 with deterministic Miller–Rabin (< 3.317e24), verifies exact deficit 64, equality cases {1,2,4}, B(9)=8, Theorem 2, and Theorem 3.
+How to check: run `python verify_893.py` (stdlib only, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos893.lean` kernel-verifies F_a ≡ 2 (mod 3) (not square), all proper divisors of F_5..F_19 (plus F_21, F_23), deficit 64, 2n-65 > 0 for n >= 33, and 2^9+1 = 3^3*19.
 ```
 
 ## AI attribution (<= 400 chars)

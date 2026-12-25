@@ -1,0 +1,12 @@
+name = "erdos-partial-results-lean"
+version = "0.1.0"
+defaultTargets = ["Erdos812", "Erdos893", "Erdos1053"]
+
+[[lean_lib]]
+name = "Erdos812"
+
+[[lean_lib]]
+name = "Erdos893"
+
+[[lean_lib]]
+name = "Erdos1053"

@@ -1,4 +1,6 @@
-# Erdős #969 — Explicit Unconditional Squarefree Error Bound
+# Erdős #969 — Elementary Explicit Squarefree Error Bound (Superseded Exposition)
+
+> **Status note (2026-12-25 literature check):** **Do not submit as a new partial bound.** Although the proofs below are self-contained and verified, **Moser & MacLeod (1966)** (*Canad. Math. Bull.* 9) already proved $|E(x)| < \sqrt{x}$ for all $x \ge 1$ and $|E(x)| < \frac{1}{2}\sqrt{x}$ for all $x \ge 8$, and **Cohen, Dress & El Marraki** further improved the explicit constant. This folder is kept strictly as an audited elementary exposition.
 
 Partial result on [Erdős Problem #969](https://erdosproblemaday.com/problem/969):
 

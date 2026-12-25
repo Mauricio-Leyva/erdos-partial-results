@@ -13,6 +13,24 @@ Consolidated repository of audited, self-contained partial results on open Erdő
 | **#724** | [`erdos-724-mols/`](erdos-724-mols/) | Nontrivial cyclic Sylow-$2$ DM obstruction, explicit $(12,3,1)$-DM & $2$ MOLS($12$), MacNeish $\sqrt{n}$ threshold, and Bruck–Ryser / Shrikhande upper bounds | `python erdos-724-mols/verify_724.py` (`0.01 s`) |
 | **#969** | [`erdos-969-squarefree-error/`](erdos-969-squarefree-error/) | Explicit unconditional bound $\|E(x)\| < \frac{32}{25}\sqrt{x} + \frac{3518}{225} < 1.28\sqrt{x} + 16$ ($x \ge 36$) via finite-sieve Abel summation, and jump bound | `python erdos-969-squarefree-error/verify_969.py` (`1.2 s`) |
 
+## Pure Lean 4 Formalizations (`lean/`)
+
+Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (**13 jobs, ~1 s**):
+
+- [`lean/Erdos893.lean`](lean/Erdos893.lean) — `fermat_not_square`, kernel-verified proper divisors for all `F_5..F_19` (plus `F_21, F_23`), `deficit_eq_64`, `surplus_pos`, `b9_factor`.
+- [`lean/Erdos812.lean`](lean/Erdos812.lean) — `double_transfer` (exact factor-of-2 lemma for all `n ≥ 2, h ≥ 1`), and exact integer proofs `wait_L5`, `wait_L6`, `wait_L7`, `wait_L8`.
+- [`lean/Erdos1053.lean`](lean/Erdos1053.lean) — `geomSum_odd_factor`, `evenGeomSum_mod4`, exact parity/mod-4 lemmas, and `odd_transfer_gt`.
+
+Run:
+```bash
+cd lean && lake build
+```
+
+## Status of Each Folder (Post-2026-12-25 Literature Audit)
+
+- **Ready to submit (novel vs `/report/` and checked against literature):** `#893`, `#812`, `#1053` *(each with pure Python verifier + pure Lean 4 proof)*.
+- **Kept as exposition / do not submit as novel partial bounds:** `#969` (superseded by Moser–MacLeod 1966 and Cohen–Dress–El Marraki), `#830` and `#724` (largely classical elementary/cited results).
+
 ## Earlier Standalone Repositories (Public Reviews Already Linked)
 
 The following earlier submissions remain in their original repositories because public reviews on `erdosproblemaday.com` link directly to them:

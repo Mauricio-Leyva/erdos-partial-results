@@ -30,7 +30,7 @@ New partial results (label: PARTIAL, rigorous modulo Bang–Zsigmondy; all finit
 
 3. Theorem 3: For all a >= 0 and odd r >= 1, A(2^a r) >= 2^{(a+1) tau(r) - 1 - 1_{a>=1, 3|r}}.
 
-How to check: run `python verify_893.py` (stdlib only, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos893.lean` kernel-verifies F_a ≡ 2 (mod 3) (not square), all proper divisors of F_5..F_19 (plus F_21, F_23), deficit 64, 2n-65 > 0 for n >= 33, and 2^9+1 = 3^3*19.
+How to check: run `python verify_893.py` (stdlib only, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos893.lean` checks the arithmetic ingredients of Theorem 1 (F_a ≡ 2 (mod 3) not square, all proper divisors of F_5..F_19 plus F_21 and F_23, deficit 64, 2n-65 > 0 for n >= 33, and 2^9+1 = 3^3*19); it does not prove Theorem 1 itself.
 ```
 
 ## AI attribution (<= 400 chars)

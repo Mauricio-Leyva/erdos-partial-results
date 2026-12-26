@@ -30,7 +30,7 @@ New partial results (label: PARTIAL, all elementary-rigorous):
 3. Theorem 3 (Tightened elementary waiting intervals):
    For every L >= 5 and x >= 2, [x, Lx) contains j with q_j > 2^{(L-4)/(2(L-1))}. Thus every [x, 5x) has q_j > 1.09, every [x, 6x) has q_j > 1.148 (improving 1.1 in report/812), and every [x, 7x) has q_j > 1.189.
 
-How to check: run `python verify_812.py` (pure Python stdlib, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos812.lean` formally proves `double_transfer` for all n >= 2, h >= 1 and exact integer waiting-interval bounds `wait_L5`–`wait_L8`.
+How to check: run `python verify_812.py` (pure Python stdlib, < 0.1 s) and `cd ../lean && lake build` (pure Lean 4 v4.37.1, no mathlib, 0 sorry, 0 native_decide). `lean/Erdos812.lean` proves `double_transfer` taking symmetry, positivity, and the blue-join inequality as hypotheses, and checks the numerical integer inequalities `wait_L5`–`wait_L8` (not formal proofs of the waiting-interval bounds themselves).
 ```
 
 ## AI attribution (<= 400 chars)

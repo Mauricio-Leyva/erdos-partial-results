@@ -1,5 +1,7 @@
 # Erdős #812 — Double-Transfer Lemma & Tightened Ratio Bounds
 
+> **Public review (`VERIFIED`, 2026-12-26):** https://erdosproblemaday.com/submission/7tjyfu
+
 Partial result on [Erdős Problem #812](https://erdosproblemaday.com/problem/812):
 
 > Does $R(n+1)/R(n) \ge 1 + c$ hold for all sufficiently large $n$? Does $R(n+1) - R(n) \gg n^2$?

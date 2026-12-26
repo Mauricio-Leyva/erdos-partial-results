@@ -1,5 +1,8 @@
 # Erdős #893 — Uniform Fourfold Bound to $2^{20}-1$ and Eightfold Obstruction
 
+> **Public review (`VERIFIED`, 2026-12-26):** https://erdosproblemaday.com/submission/b4pd7y  
+> *Note:* `lean/Erdos893.lean` verifies the arithmetic ingredients (Fermat proper divisors, mod 3 non-squareness, deficit 64, surplus at $n \ge 33$, and $2^9+1 = 3^3 \cdot 19$); it does not prove Theorem 1 itself.
+
 Partial result on [Erdős Problem #893](https://erdosproblemaday.com/problem/893):
 
 > Let $f(n) = \sum_{k=1}^{n} \tau(2^k - 1)$. Does $f(2n)/f(n) \to \infty$ as $n \to \infty$?

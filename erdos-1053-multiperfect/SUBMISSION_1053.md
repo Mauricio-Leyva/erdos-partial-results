@@ -19,13 +19,13 @@ Prior baseline (not re-claimed): erdosproblemaday.com/report/1053 proved the Eul
 
 New partial results (label: PARTIAL):
 
-1. Theorem 1 (rigorous modulo Rosser–Schoenfeld 1962 Thm 8 for k >= 11; verified directly for k = 9, 10):
+1. Theorem 1 (explicit-Mertens consequence; rigorous modulo Rosser–Schoenfeld 1962 Thm 8 for k >= 11, verified directly for k = 9, 10):
    For every n with sigma(n) = k*n and k >= 9, setting K = e^{-gamma}*k,
    P^+(n) > exp((K + sqrt(K^2 - 2))/2) > exp(e^{-gamma}*k - 1/(e^{-gamma}*k)).
    If k >= 11 (or P^+(n) >= 286) and q <= P^+(n) is the smallest prime not dividing n, K improves to (q/(q-1))*e^{-gamma}*k.
    This improves the linear bound P^+(n) > k from report/1053 to exponential in k.
 
-2. Theorem 2 (unconditional, exact Fraction arithmetic):
+2. Theorem 2 (unconditional, exact Fraction arithmetic; see OEIS A005579 for omega_min(k)):
    Exact tables of omega_min(k) and P_min(k) for 2 <= k <= 12, plus the exact odd transfer omega_min_odd(k) = omega_min(2k) - 1, P_min_odd(k) = P_min(2k). In particular, any 12-perfect number satisfies omega(n) >= 142, P^+(n) >= 821, and n >= primorial(142) > 10^{338}.
 
 3. Theorem 3 (unconditional elementary):

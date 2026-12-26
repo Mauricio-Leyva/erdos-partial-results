@@ -12,9 +12,9 @@ We prove three self-contained partial results that strengthen the structural bou
 
 ---
 
-## Theorem 1 (Exponential Lower Bound on the Largest Prime Factor $P^+(n)$)
+## Theorem 1 (Explicit-Mertens Exponential Lower Bound on $P^+(n)$)
 
-**Status:** Rigorous modulo Rosser–Schoenfeld (1962, Theorem 8) for $k \ge 11$, and verified directly for $k \in \{9, 10\}$ in `verify_1053.py`.
+**Status:** Explicit-Mertens consequence — rigorous modulo Rosser–Schoenfeld (1962, Theorem 8) for $k \ge 11$, and verified directly for $k \in \{9, 10\}$ in `verify_1053.py`.
 
 Let $n > 1$ satisfy $\sigma(n) = k n$ with integer $k \ge 9$, and let $P := P^+(n)$ be the largest prime factor of $n$. Set $K := e^{-\gamma} k$. Then
 $$P^+(n) > \exp\!\left(\frac{K + \sqrt{K^2 - 2}}{2}\right) > \exp\!\left(e^{-\gamma} k - \frac{1}{e^{-\gamma} k}\right). \tag{1}$$
@@ -51,7 +51,7 @@ $$\omega(n) \ge \omega_{\min}(k), \qquad P^+(n) \ge P_{\min}(k), \qquad n \ge \p
 Moreover, if $n$ is **odd** ($2 \nmid n$), then $\prod_{p \mid n} p/(p-1) > k \iff 2 \prod_{p \mid n} p/(p-1) > 2k$, so
 $$\omega(n) \ge \omega_{\min}(2k) - 1, \qquad P^+(n) \ge P_{\min}(2k). \tag{4}$$
 
-Exact values verified in `verify_1053.py`:
+Exact values verified in `verify_1053.py` (see also [OEIS A005579](https://oeis.org/A005579) for the $\omega_{\min}(k)$ sequence):
 
 | $k$ | $\omega_{\min}(k)$ | $P_{\min}(k)$ | $\omega_{\min}^{\text{odd}}(k)$ | $P_{\min}^{\text{odd}}(k)$ |
 |---:|---:|---:|---:|---:|

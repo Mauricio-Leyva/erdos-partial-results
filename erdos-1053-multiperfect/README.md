@@ -1,5 +1,7 @@
 # Erdős #1053 — Exponential Bound on $P^+(n)$ and Odd $k$-Perfect Structure
 
+> **Public review (`VERIFIED`, 2026-12-26):** https://erdosproblemaday.com/submission/xagb4s
+
 Partial result on [Erdős Problem #1053](https://erdosproblemaday.com/problem/1053):
 
 > For multiply-perfect numbers $\sigma(n) = k n$, must $k = o(\log\log n)$?

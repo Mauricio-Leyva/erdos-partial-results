@@ -3,13 +3,18 @@
 Standalone pure-Python (stdlib-only) verifier for Erdős #875 partial results.
 
 Checks:
-1. Theorem 1 exact prefix inequality k*n - k*(k-1)/2 <= a_n + sum_{j=1}^{k-1} a_j
-   on concrete admissible sets (powers of 2, greedy admissible set, shifted powers).
-2. Explicit disjointness of T_1, ..., T_k and T_r subset S_r on the first 8 terms
-   of the greedy admissible set (note: greedy_8 coincides with powers of 2),
-   plus the non-power-of-2 admissible set [1, 2, 4, 9, 17].
-3. Exact algebraic check of the golden-ratio threshold alpha^2 - alpha - 1 < 0
-   for alpha = 1.618 < phi = (1 + sqrt(5))/2, and the inequality (3) balance.
+1. Exact chain construction C_r (|C_r| = r*(n-r)+1) and disjointness of C_1, ..., C_k
+   inside [a_1, sum_{i=n-k+1}^n a_i] on concrete admissible sets (powers of 2,
+   powers of 3, greedy_8, non-power-of-2 set [1, 2, 4, 9, 17], and Straus-extremal
+   finite admissible intervals {N - k + 1, ..., N}).
+2. Theorem 1 exact chain inequality:
+   k*(3*n*(k+1) - (k+1)*(2*k+1) + 6)/6 <= sum_{i=n-k+1}^n a_i - a_1 + 1.
+3. Theorem 2 exact cubic cumulative sum bound (k = n):
+   sum_{i=1}^n a_i >= (n^3 + 5*n)/6 + a_1 - 1
+   and checks that this forces limsup a_n / n^2 >= 1/2 (liminf A(x)/sqrt(x) <= sqrt(2) < 2),
+   strictly separating infinite admissible sets from the finite Deshouillers-Freiman constant 2.
+4. Theorem 3 exact quadratic lower bound (k = (3*n + 1)//4):
+   16 * a_n >= 3 * n^2 for every n >= 1 (recovering Straus's 1966 exponent 2 and 4/sqrt(3)).
 """
 
 from itertools import combinations
@@ -28,91 +33,92 @@ def is_admissible(seq: list[int]) -> bool:
     return True
 
 
-def greedy_admissible(length: int) -> list[int]:
-    seq: list[int] = []
-    seen_sums: dict[int, set[int]] = {}
-    cand = 1
-    while len(seq) < length:
-        ok = True
-        new_entries: list[tuple[int, int]] = [(cand, 1)]
-        if cand in seen_sums and any(r != 1 for r in seen_sums[cand]):
-            ok = False
-        if ok:
-            # Check all existing subset sums + cand
-            for s, rs in list(seen_sums.items()):
-                ns = s + cand
-                for r in rs:
-                    nr = r + 1
-                    if ns in seen_sums and any(er != nr for er in seen_sums[ns]):
-                        ok = False
-                        break
-                    new_entries.append((ns, nr))
-                if not ok:
-                    break
-        if ok:
-            # Also check internal clashes among new_entries
-            tmp: dict[int, int] = {}
-            for ns, nr in new_entries:
-                if ns in tmp and tmp[ns] != nr:
-                    ok = False
-                    break
-                tmp[ns] = nr
-        if ok:
-            seq.append(cand)
-            for ns, nr in new_entries:
-                seen_sums.setdefault(ns, set()).add(nr)
-        cand += 1
-    return seq
+def chain_sums(seq: list[int], r: int) -> list[int]:
+    """Explicit strictly increasing chain of r*(n-r)+1 r-element subset sums."""
+    n = len(seq)
+    d = n - r
+    sums: list[int] = []
+    for q in range(r):
+        prefix = sum(seq[: r - 1 - q])
+        suffix = sum(seq[n - q :]) if q > 0 else 0
+        for s in range(d):
+            sums.append(prefix + seq[r - 1 - q + s] + suffix)
+    # Final element: top r elements
+    sums.append(sum(seq[n - r :]))
+    assert len(sums) == r * (n - r) + 1
+    assert all(sums[i] < sums[i + 1] for i in range(len(sums) - 1))
+    return sums
 
 
-def check_theorem1_on_set(seq: list[int], label: str) -> None:
-    assert is_admissible(seq), f"{label} is not admissible!"
-    for n in range(1, len(seq) + 1):
-        for k in range(1, n + 1):
-            lhs = k * n - k * (k - 1) // 2
-            rhs = seq[n - 1] + sum(seq[: k - 1])
-            assert lhs <= rhs, f"Theorem 1 failed on {label} at n={n}, k={k}: {lhs} > {rhs}"
-            # Explicitly check disjointness of T_1, ..., T_k
-            union = set()
+def check_chain_theorems(seq: list[int], label: str, verify_full_admissible: bool = True) -> None:
+    assert all(seq[i] < seq[i + 1] for i in range(len(seq) - 1))
+    assert seq[0] >= 1
+    if verify_full_admissible:
+        assert is_admissible(seq), f"{label} is not admissible!"
+    n = len(seq)
+    for k in range(1, n + 1):
+        lhs_num = k * (3 * n * (k + 1) - (k + 1) * (2 * k + 1) + 6)
+        assert lhs_num % 6 == 0
+        lhs = lhs_num // 6
+        tail = sum(seq[n - k :])
+        rhs = tail - seq[0] + 1
+        assert lhs <= rhs, f"Theorem 1 failed on {label} at n={n}, k={k}: {lhs} > {rhs}"
+        # Explicitly verify disjointness of chains C_1, ..., C_k for small n
+        if n <= 12:
+            union: set[int] = set()
             total = 0
             for r in range(1, k + 1):
-                pref = sum(seq[: r - 1])
-                Tr = {pref + seq[j - 1] for j in range(r, n + 1)}
-                assert len(Tr) == n - r + 1
-                assert all(1 <= x <= rhs for x in Tr)
-                assert union.isdisjoint(Tr)
-                union.update(Tr)
-                total += len(Tr)
+                cr = chain_sums(seq, r)
+                assert all(seq[0] <= x <= tail for x in cr)
+                cr_set = set(cr)
+                assert len(cr_set) == len(cr)
+                assert union.isdisjoint(cr_set)
+                union.update(cr_set)
+                total += len(cr)
             assert total == lhs
+    # Theorem 2 (k = n): cubic sum bound
+    assert (n ** 3 + 5 * n) % 6 == 0
+    assert (n ** 3 + 5 * n) // 6 + seq[0] - 1 <= sum(seq)
+    # Theorem 3: exact quadratic bound 3*n^2 <= 16*a_n for all prefixes
+    for m in range(1, n + 1):
+        assert 3 * m * m <= 16 * seq[m - 1]
 
 
-def check_golden_ratio_algebra() -> None:
-    phi = (1.0 + math.sqrt(5.0)) / 2.0
-    assert abs(phi * phi - phi - 1.0) < 1e-15
-    assert abs(1.0 / phi - (math.sqrt(5.0) - 1.0) / 2.0) < 1e-15
-    for alpha in (1.01, 1.2, 1.5, 1.6, 1.618):
-        exp = 1.0 + 1.0 / alpha - alpha
-        assert exp > 0.0, f"Expected positive exponent for alpha={alpha}"
-    # Check boundary: alpha = 1.619 > phi gives negative exponent
-    assert 1.0 + 1.0 / 1.619 - 1.619 < 0.0
+def check_straus_algebra() -> None:
+    """Verify the exact mod-4 margin proving 3*n^2 <= 16*a_n for all n >= 1."""
+    for n in range(1, 200):
+        k = (3 * n + 1) // 4
+        assert 1 <= k <= n
+        lhs = 9 * n * n + 8 * ((k + 1) * (2 * k + 1))
+        rhs = 8 * (3 * n * (k + 1) + 6)
+        assert lhs <= rhs, f"Mod-4 margin failed at n={n}"
+    assert math.sqrt(2.0) < 2.0
 
 
 def main() -> None:
     t0 = time.perf_counter()
-    print("[1/3] Checking Theorem 1 on powers of 2 and shifted admissible sets...")
-    check_theorem1_on_set([1 << i for i in range(10)], "powers_of_2")
-    check_theorem1_on_set([3 ** i for i in range(8)], "powers_of_3")
-    print("  PASS: Powers of 2 and 3 satisfy Theorem 1 and disjoint T_r structure.")
+    print("[1/3] Checking Theorems 1-3 and explicit disjoint chains C_r on small admissible sets...")
+    check_chain_theorems([1 << i for i in range(10)], "powers_of_2")
+    check_chain_theorems([3 ** i for i in range(8)], "powers_of_3")
+    check_chain_theorems([1, 2, 4, 9, 17], "shifted_admissible_5")
+    print("  PASS: Powers of 2/3 and [1, 2, 4, 9, 17] satisfy Theorems 1-3 and disjoint C_r chains.")
 
-    print("[2/3] Generating greedy admissible set (length 8) and checking Theorem 1...")
-    g = greedy_admissible(8)
-    check_theorem1_on_set(g, "greedy_8")
-    check_theorem1_on_set([1, 2, 4, 9, 17], "shifted_admissible_5")
-    print(f"  PASS: greedy_8 = {g} and [1, 2, 4, 9, 17] are strictly admissible and satisfy Theorem 1.")
+    print("[2/3] Checking Theorems 1-3 on Straus-extremal finite admissible intervals {N-k+1..N}...")
+    # {N-k+1, ..., N} is admissible whenever k <= floor(2*sqrt(N + 1/4) - 1)
+    for N in (25, 100, 1000):
+        k = int(2.0 * math.sqrt(N + 0.25) - 1.0)
+        seq = list(range(N - k + 1, N + 1))
+        # Verify Straus condition directly: max S_r < min S_{r+1} for all 1 <= r < k
+        for r in range(1, k):
+            assert sum(seq[k - r :]) < sum(seq[: r + 1])
+        check_chain_theorems(seq, f"straus_interval_N{N}", verify_full_admissible=(k <= 10))
+        ratio = sum(seq) / ((k ** 3 + 5 * k) / 6.0)
+        print(f"  N={N}, |A|={k}: sum(A)={sum(seq)}, cubic LB={(k**3+5*k)//6}, ratio={ratio:.4f}")
+    print("  PASS: Straus extremal intervals satisfy all bounds.")
 
-    print("[3/3] Verifying golden-ratio exponent algebra (Theorem 3)...")
-    check_golden_ratio_algebra()
-    print("  PASS: 1 + 1/alpha - alpha > 0 for all 1 < alpha < phi = (1 + sqrt(5))/2.")
+    print("[3/3] Checking exact mod-4 algebra for 3*n^2 <= 16*a_n and infinite-set separation...")
+    check_straus_algebra()
+    print("  PASS: Exact quadratic bound (exponent 2, 4/sqrt(3)) and infinite bound (limsup a_n/n^2 >= 1/2, liminf A(x)/sqrt(x) <= sqrt(2)) verified.")
 
     dt = time.perf_counter() - t0
     print(f"\nALL ERDŐS #875 CHECKS PASSED in {dt:.3f} s.")

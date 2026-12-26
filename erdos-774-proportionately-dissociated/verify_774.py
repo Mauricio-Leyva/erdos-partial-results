@@ -3,13 +3,14 @@
 Standalone pure-Python (stdlib-only) verifier for Erdős #774 partial results.
 
 Checks:
-1. Theorem 1 greedy upper bound chi_d(F) <= ceil(ln|F| / ln(1/(1-delta))) + 1
-   and sharp minimum counterexample size |F| >= (1-delta)^{-(t-1)} on exact
-   finite sets (including powers of 2, consecutive integers {1..n}, and
-   small structured sets).
-2. Theorem 2 exponential scale bound 2^d - 1 <= d * M on dissociated sets
-   and max(F) >= (2^{delta*|F|} - 1) / |F|.
-3. Verification that alpha({0}) = 0 so rho(F) > 0 implies 0 not in F.
+1. Sharpened Theorem 1 greedy upper bound:
+   chi_d(F) <= floor(ln|F| / ln(1/(1-delta))) + 1 <= ln|F|/delta + 1
+   and min counterexample size |F| >= (1-delta)^{-(t-1)} >= exp(delta*(t-1)).
+2. Theorem 2a pigeonhole bound: 2^d - 1 <= sum(D) <= d * max(D).
+3. Theorem 2b exact discrete variance bound (Erdős-Moser order 2^d / sqrt(d)):
+   sum_{a in D} a^2 >= (4^d - 1) / 3  (exact equality on powers of 2!)
+   and max(D) >= sqrt((4^d - 1) / (3*d)),
+   yielding max(F) >= sqrt((4^d0 - 1) / (3*d0)) where d0 = ceil(delta * |F|).
 """
 
 from itertools import combinations
@@ -71,10 +72,8 @@ def exact_rho(F: list[int]) -> float:
 
 
 def check_theorem1() -> None:
-    print("[1/3] Checking Theorem 1 (greedy chi_d upper bound & min size bound)...")
-    # 0 not in F whenever rho(F) > 0
+    print("[1/3] Checking sharpened Theorem 1 (floor greedy bound & min size bound)...")
     assert alpha([0]) == 0
-
     test_sets = [
         [1, 2, 3, 4, 5, 6],
         [1, 2, 3, 4, 5, 6, 7],
@@ -87,45 +86,62 @@ def check_theorem1() -> None:
         assert r > 0.0
         t = greedy_chi_upper(F)
         if r < 1.0:
-            ub1 = math.ceil(math.log(len(F)) / math.log(1.0 / (1.0 - r))) + 1
-            ub2 = math.log(len(F)) / r + 2.0
+            ub1 = math.floor(math.log(len(F)) / math.log(1.0 / (1.0 - r))) + 1
+            ub2 = math.log(len(F)) / r + 1.0
             assert t <= ub1 <= ub2 + 1e-12, f"Failed at F={F}: t={t}, ub1={ub1}, ub2={ub2}"
             min_size = (1.0 - r) ** (-(t - 1))
-            assert len(F) >= min_size - 1e-12, f"Failed min size at F={F}: |F|={len(F)} < {min_size}"
+            assert len(F) >= min_size - 1e-12
             assert len(F) >= math.exp(r * (t - 1)) - 1e-12
         else:
             assert t == 1
         print(f"  F={F}: |F|={len(F)}, rho={r:.4f}, greedy_chi={t}")
-    print("  PASS: Greedy bound and exponential min-size bound verified.")
+    print("  PASS: Sharpened floor greedy bound and min-size bound verified.")
 
 
-def check_theorem2() -> None:
-    print("[2/3] Checking Theorem 2 (2^d - 1 <= d * max D and max F lower bound)...")
-    # Sharpest equality case: D = {1, 2, 4, ..., 2^(d-1)}
+def check_theorem2_variance() -> None:
+    print("[2/3] Checking Theorem 2 exact variance bound 3 * sum(a^2) >= 4^d - 1...")
+    # Tightness check: exact equality on powers of 2
     for d in range(1, 12):
         D = [1 << i for i in range(d)]
         assert is_dissociated(D)
-        assert (1 << d) - 1 <= d * max(D)
-    # Check max F >= (2^(delta*|F|) - 1) / |F| on test sets
+        assert (1 << d) - 1 == sum(D) <= d * max(D)
+        assert 3 * sum(a * a for a in D) == (4 ** d) - 1
+        assert (4 ** d) - 1 <= 3 * d * (max(D) ** 2)
+    # Non-power-of-2 dissociated sets (Conway-Guy style small sets)
+    for D in ([3, 5, 6, 7], [6, 9, 11, 12, 13], [11, 17, 20, 22, 23, 24]):
+        assert is_dissociated(D)
+        d = len(D)
+        assert 3 * sum(a * a for a in D) >= (4 ** d) - 1
+        assert (4 ** d) - 1 <= 3 * d * (max(D) ** 2)
+    # Check max(F) >= sqrt((4^d0 - 1) / (3*d0)) with d0 = ceil(rho*|F|)
     for F in ([1, 2, 3, 4, 5, 6], [2, 3, 5, 7, 11, 13], [3, 5, 6, 9, 10, 12]):
         r = exact_rho(F)
-        lb = (2.0 ** (r * len(F)) - 1.0) / len(F)
-        assert max(F) >= lb - 1e-12
-    print("  PASS: Exponential scale bounds verified.")
+        d0 = math.ceil(r * len(F) - 1e-12)
+        lb_var = math.sqrt(((4 ** d0) - 1) / (3.0 * d0))
+        lb_old = ((2 ** (r * len(F))) - 1.0) / len(F)
+        assert max(F) >= lb_var - 1e-12
+        assert lb_var >= lb_old - 1e-12
+    print("  PASS: Exact variance bound (tight for powers of 2) and max F lower bound verified.")
 
 
 def check_algebraic_margins() -> None:
-    print("[3/3] Checking elementary inequality ln(1/(1-delta)) >= delta on (0, 1)...")
+    print("[3/3] Checking elementary inequalities ln(1/(1-delta)) >= delta and monotonicity...")
     for i in range(1, 100):
         delta = i / 100.0
         assert math.log(1.0 / (1.0 - delta)) >= delta
-    print("  PASS: ln(1/(1-delta)) >= delta verified on grid.")
+    # Check (4^d - 1)/(3*d) is strictly increasing in d >= 1
+    prev = 0.0
+    for d in range(1, 25):
+        cur = ((4 ** d) - 1) / (3.0 * d)
+        assert cur > prev
+        prev = cur
+    print("  PASS: Algebraic margins and monotonicity verified.")
 
 
 def main() -> None:
     t0 = time.perf_counter()
     check_theorem1()
-    check_theorem2()
+    check_theorem2_variance()
     check_algebraic_margins()
     dt = time.perf_counter() - t0
     print(f"\nALL ERDŐS #774 CHECKS PASSED in {dt:.3f} s.")

@@ -10,6 +10,8 @@ A consolidated repository of verified partial results, self-contained exposition
 | **#812** | [`VERIFIED`](https://erdosproblemaday.com/submission/7tjyfu) | [`erdos-812-ramsey-gaps/`](erdos-812-ramsey-gaps/) | Factor-of-2 double-transfer lemma $R(n+h)-R(n) \ge r(h+1,n)+r(h+1,n+h)-2$, supermultiplicativity, and tightened ratio waiting intervals | `verify_812.py` · [`lean/Erdos812.lean`](lean/Erdos812.lean) |
 | **#1053** | [`VERIFIED`](https://erdosproblemaday.com/submission/xagb4s) | [`erdos-1053-multiperfect/`](erdos-1053-multiperfect/) | Explicit-Mertens bound $P^+(n) > \exp((K+\sqrt{K^2-2})/2)$ ($k \ge 9$; $q/(q-1)$ boost for $k \ge 11$ or $P^+(n) \ge 286$), exact $\omega_{\min}/P_{\min}$ tables ($k \le 12$, OEIS A005579), and odd $2$-adic structure | `verify_1053.py` · [`lean/Erdos1053.lean`](lean/Erdos1053.lean) |
 | **#875** | In queue | [`erdos-875-admissible-sums/`](erdos-875-admissible-sums/) | Exact chain inequality ($\|C_r\| = r(n-r)+1$), cubic sum bound $\sum_{i=1}^n a_i \ge \frac{n^3+5n}{6}+a_1-1$, $\limsup a_n/n^2 \ge 1/2$ ($\liminf A(x)/\sqrt{x} \le \sqrt{2} < 2$), and zero-error $16 a_n \ge 3n^2$ | `verify_875.py` · [`lean/Erdos875.lean`](lean/Erdos875.lean) |
+| **#1156** | Ready | [`erdos-1156-chromatic-concentration/`](erdos-1156-chromatic-concentration/) | Exact all-$n$ closed form for $a_{n,n-2}$ ($a_{8,6}=201{,}824$), unconditional all-$n$ factor-of-4 upper-tail log-concavity $a_{n,n-1}^2 > 4 a_{n,n-2} a_{n,n}$, and general $M$-modal sliding-interval theorem | `verify_1156.py` · [`lean/Erdos1156.lean`](lean/Erdos1156.lean) |
+| **#345** | Ready | [`erdos-345-power-completeness/`](erdos-345-power-completeness/) | Universal counting bound, exact prime-power $\{0,1\}$-modulus minimum-sum obstructions ($q=4k$ for $k=2^t$), and anti-mean modular counting bound with $\exp(\Omega(k/(\log k)^2))$ inflation over plain counting | `verify_345.py` · [`lean/Erdos345.lean`](lean/Erdos345.lean) |
 
 ## Expositions & Background Notes
 
@@ -25,12 +27,14 @@ Self-contained proofs and exact checks compiled alongside classical literature r
 
 ## Lean 4 Formalizations (`lean/`)
 
-Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (`13 jobs`, ~1 s):
+Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (`33 jobs`):
 
 - [`lean/Erdos893.lean`](lean/Erdos893.lean) — checks the arithmetic ingredients of Theorem 1 (it does not prove Theorem 1 itself): `fermat_not_square`, kernel-verified proper divisors for $F_5 \dots F_{19}$ (plus $F_{21}, F_{23}$), `deficit_eq_64`, `surplus_pos`, and `b9_factor`.
 - [`lean/Erdos812.lean`](lean/Erdos812.lean) — proves `double_transfer` taking symmetry, positivity, and the blue-join inequality as hypotheses (for all $n \ge 2, h \ge 1$), plus the numerical integer inequalities `wait_L5`–`wait_L8` supporting Theorem 3 (not formal proofs of the waiting-interval bounds themselves).
 - [`lean/Erdos1053.lean`](lean/Erdos1053.lean) — proves `geomSum_odd_factor`, `evenGeomSum_mod4`, exact parity/mod-4 lemmas, and `odd_transfer_gt`.
 - [`lean/Erdos875.lean`](lean/Erdos875.lean) — end-to-end proofs from `Admissible` of `admissible_chain_sum_bound`, `admissible_total_sum_bound`, and `admissible_quadratic_bound` (including pigeonhole `nodup_le_range`).
+- [`lean/Erdos1156.lean`](lean/Erdos1156.lean) — proves `a_n_n2_piece_sum_eq` (algebraic cancellation), exact values $n = 4\dots 10$, `upper_tail_log_concave_factor4` (all $n \ge 4$), `unimodal_sliding_interval`, and `m_modal_sliding_interval` end-to-end.
+- [`lean/Erdos345.lean`](lean/Erdos345.lean) — end-to-end proofs from `IsThreshold` of `counting_lower_bound`, `isZeroOneMod_pow2`, `zero_one_mod_not_sum`, `zero_one_mod_min_sum_bound`, `powerSubsetSums_mod_count`, `anti_mean_modular_counting_bound`, and `k4_threshold_lb`.
 - [`lean/Erdos313.lean`](lean/Erdos313.lean) — sound $6k \pm 1$ primality checker (`isPrime_sound`), full verification of the first 6 terms of A054377, `|P| = 4` algebra, `odd_k1_lt_one`..`odd_k8_lt_one`, and `coprime6_k26_lt_one`.
 - [`lean/Erdos774.lean`](lean/Erdos774.lean) — end-to-end proofs from `IsDissociated` of `dissociated_sum_bound`, `dissociated_max_bound`, `dissociated_sumSq_bound`, and `dissociated_max_sq_bound`, plus `greedy_zero_of_lt`.
 

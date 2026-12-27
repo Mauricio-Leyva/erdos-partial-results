@@ -1,5 +1,8 @@
 # Erdős #875 — Exact Chain Inequality, Quadratic Growth Barrier, and Infinite-vs-Finite Constant Separation
 
+> **Public review (`VERIFIED`, 2026-12-27):** https://erdosproblemaday.com/submission/mhkgxe  
+> *Note:* Deshouillers–Freiman's (1999) sharp finite bound holds for sufficiently large $N$; check Erdős–Nicolas–Sárközy (1991) before presenting the $\limsup$ deduction as novel.
+
 Partial result on [Erdős Problem #875](https://erdosproblemaday.com/problem/875):
 
 > Let $A = \{a_1 < a_2 < \cdots\} \subset \mathbb{N}$ be an infinite set whose $r$-fold distinct subset-sum sets $S_r$ ($r \ge 1$) are pairwise disjoint (*admissible*). How slowly can $A$ grow?

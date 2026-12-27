@@ -1,5 +1,8 @@
 # Erdős #345 — Prime-Power $\{0, 1\}$-Modulus Obstructions and Anti-Mean Modular Counting Lower Bounds for $T(n^k)$
 
+> **Public review (`VERIFIED`, 2026-12-27):** https://erdosproblemaday.com/submission/mmk6i4  
+> *Note:* Lower bounds alone cannot show $T(n^k) > T(n^{k+1})$; moving on the question itself would also require matching upper bounds on $T(n^k)$.
+
 Partial results on [Erdős Problem #345](https://erdosproblemaday.com/problem/345) (OEIS [A001661](https://oeis.org/A001661)):
 
 > Let $T(n^k)$ be the threshold of completeness of the positive $k$-th powers $\{1^k, 2^k, 3^k, \dots\}$. Are there infinitely many $k$ such that $T(n^k) > T(n^{k+1})$?

@@ -1,5 +1,8 @@
 # Erdős #1156 — Exact $(n-2)$-Chromatic Formula, All-$n$ Upper-Tail Log-Concavity, and $M$-Modal Concentration Bridge
 
+> **Public review (`VERIFIED`, 2026-12-27):** https://erdosproblemaday.com/submission/68zv85  
+> *Note:* `lean/Erdos1156.lean` covers the algebra and inequalities, not the graph-theoretic classification (which is proved in `PROOF.md`, checked exhaustively in `verify_1156.py` for $n \le 6$, and confirmed at $n = 8$, $a_{8,6} = 201{,}824$, by the reviewer's enumeration).
+
 Partial results on [Erdős Problem #1156](https://erdosproblemaday.com/problem/1156):
 
 > Does there exist a constant $C$ such that $\chi(G(n, 1/2))$ is almost surely concentrated on at most $C$ values?

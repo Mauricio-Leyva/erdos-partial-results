@@ -1,6 +1,6 @@
 name = "erdos-partial-results-lean"
 version = "0.1.0"
-defaultTargets = ["Erdos812", "Erdos893", "Erdos1053", "Erdos875", "Erdos313", "Erdos774", "Erdos1156", "Erdos345"]
+defaultTargets = ["Erdos812", "Erdos893", "Erdos1053", "Erdos875", "Erdos313", "Erdos774", "Erdos1156", "Erdos345", "Erdos348"]
 
 [[lean_lib]]
 name = "Erdos812"
@@ -25,3 +25,6 @@ name = "Erdos1156"
 
 [[lean_lib]]
 name = "Erdos345"
+
+[[lean_lib]]
+name = "Erdos348"

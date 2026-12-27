@@ -4,7 +4,7 @@
 
 Jesse Geneson [1, Theorem 1] answers [Erdős problem 348](https://erdosproblemaday.com/problem/348). The classification in §5 is his. His Theorem 2 shows that a complete nondecreasing sequence of positive integers fills its central prefix intervals if its prefix slack tends to infinity.
 
-We give an exact criterion in §1 and a sharp uniform margin in §4. Our proof adapts the cut and missing-sum arguments in [1, §4]. We track just two missing sums and replace divergent slack by the exclusion of a finite set. The [Lean file](../lean/Erdos348.lean) proves the equivalence and the sufficient margin for arbitrary sequences under the stated hypotheses. The examples, sharpness construction and deletion argument are written proofs. We make no claim of priority.
+We give an exact criterion in §1 and a sharp uniform margin in §4. Our proof adapts the cut and missing-sum arguments in [1, §4]. We track just two missing sums and replace divergent slack by the exclusion of a finite set. The [Lean file](../lean/Erdos348.lean) proves the equivalence and the sufficient margin for arbitrary sequences under the stated hypotheses. Section 6 gives a sparse-pair extension of [1, Proposition 5] with a [separate Lean proof](../lean/Erdos348Sparse.lean). The examples, sharpness construction and account of the classification in §5 are written proofs. We make no claim of priority.
 
 ## 1. Statement
 
@@ -121,6 +121,77 @@ Let a finite deletion $D$ of total $C$ leave a complete sequence $B$. Its late p
 
 A bounded nondecreasing integer sequence is eventually constant, so deleting finitely many late terms leaves its set of sums unchanged. An unbounded one has only finitely many nonpositive terms. Discard zeros, replace negatives by absolute values and reorder. For any deletion among the nonzero occurrences, the modified sums are the original ones translated by the sum of the absolute values of the surviving negative terms, since $\{0,c\}=c+\{0,-c\}$. This preserves eventual completeness and reduces the question to the positive case.
 
+## 6. Sparse pairs and simultaneous finite deletions
+
+This is the second theorem from [submission zj490p](https://erdosproblemaday.com/submission/zj490p). Geneson [1, Proposition 5] assumes that **every** pair of indices can be deleted. Here we only assume the existence of successful pairs arbitrarily far out. We use the central interval conclusion of [1, Theorem 2], which also follows from §4.
+
+Keep the positive, nondecreasing, complete sequence $A$ of §1. A finite set $D$ of original indices is **successful** if the sequence with those occurrences removed still represents every sufficiently large integer. The threshold may depend on $D$. Restoring terms preserves every representation, so every subset of a successful set is successful.
+
+**Sparse-pair theorem.** The following are equivalent.
+
+1. For every $L$ there is a successful pair $\{i,j\}$ with $L<i<j$.
+2. There are successful finite sets of arbitrarily large cardinality.
+3. There is one strictly increasing sequence $j_1,j_2,\ldots$ such that for every successful finite $D$ there exists $s$ such that $D\cup F$ is successful for **every finite** $F\subseteq\{j_s,j_{s+1},\ldots\}$.
+
+In (3) the sequence is chosen before $D$. Only the start of the tail may depend on $D$. The threshold for completeness may depend on both $D$ and $F$. We make no assertion about deleting the entire infinite tail.
+
+**(3) implies (2).** Take $D=\varnothing$ and choose as many indices as desired from its tail.
+
+**(2) implies (1).** A successful set of size at least $L+2$ contains two indices above $L$. Their pair is successful by downward closure.
+
+**(1) implies (3).** We first prove a transfer statement. For each successful finite $D$, there is a cutoff such that whenever $\{i,j\}$ is successful and $i<j$ are both past that cutoff, $D\cup\{j\}$ is successful.
+
+If $A$ is bounded, its terms are eventually constant. Past the constant tail's start and all indices in $D$, the occurrence at $j$ can be replaced in any finite representation by an unused later copy. This proves transfer in this case.
+
+Now let $a_i\to\infty$. Condition (1) supplies successful singletons $i$ with arbitrarily large $a_i$. For any fixed such $i$ we have eventually
+
+$$
+a_{k+1}\le S_k-a_i+1.
+$$
+
+Indeed, if this fails for arbitrarily large $k\ge i$, the numbers $S_k-a_i+1$ tend to infinity along those cuts. Each exceeds the entire retained prefix sum and is below every later term. This contradicts success of $\{i\}$. It follows that $\delta_k=S_k-a_{k+1}\to\infty$.
+
+Fix a successful $D$, let $C=\sum_{d\in D}a_d$, and let $R$ be a completeness threshold after deleting $D$. Beyond $D$ the retained prefix slack equals $\delta_k-C$. By §4 applied to the retained sequence, the surviving terms among the first $k$ original indices represent
+
+$$
+[R,S_k-C-R]
+$$
+
+for every sufficiently large $k$. Choose the cutoff for $i$ so that $i$ is beyond $D$, $a_i\ge C+2R$, and this interval conclusion holds at $k=j-1$ for every $j>i$.
+
+Given a successful pair $\{i,j\}$ past that cutoff, let $U$ be its threshold. For any $x\ge U+R$, represent $x-R$ avoiding $i,j$. Write the sum as $p+q$, with $p$ from indices strictly before $j$ and $q$ from indices strictly after $j$. We have
+
+$$
+0\le p\le S_{j-1}-a_i,\qquad
+R\le p+R\le S_{j-1}-C-R.
+$$
+
+Replace the entire prefix contribution by a representation of $p+R$ before $j$ avoiding $D$. The suffix for $q$ cannot use $D$ or $j$. Together they represent $x$ avoiding $D\cup\{j\}$. We are allowed to use $i$ again. This proves transfer.
+
+**One sequence for all successful sets.** Start with $j_0=0$. After choosing $j_t$, take the maximum of the transfer cutoffs for all successful subsets of $\{1,\ldots,j_t\}$. This family is finite and contains the empty set. By (1) we can take a successful pair beyond both that maximum and $j_t$. Choose its later endpoint as $j_{t+1}$. Thus **every** successful subset of $\{1,\ldots,j_t\}$ remains successful on adjoining $j_{t+1}$.
+
+For a given successful finite $D$, choose $s$ with $D\subseteq\{1,\ldots,j_{s-1}\}$. For any finite $F$ in the tail, adjoin its elements in increasing order. Just before adjoining $j_t\in F$, the set so far lies in $\{1,\ldots,j_{t-1}\}$ and is successful by induction. Hence every step succeeds. This proves (3).
+
+In particular, if every deletion of $m\ge2$ terms succeeds, every pair succeeds by downward closure. Condition (2) then gives successful deletions of every finite size. This recovers the exclusion in §5 for positive sequences.
+
+### 6.1. Formal statement and checks
+
+[Lean source](../lean/Erdos348Sparse.lean) uses zero-based indices, so $L<i$ in (1) becomes `L ≤ i`. A deletion is a predicate on the original indices. `Bounded` means the indices all lie below some natural number, exactly finiteness here.
+
+- `good_iff_sublists` identifies success with eventual coverage by sums of sublists of the retained prefix, listed newest first. Equal values at distinct positions remain separate occurrences.
+- `transfer` proves the cutoff statement. For the unbounded case the code uses the full sum through a bound on $D$ as a convenient upper bound on $C$.
+- `sparse_pairs` proves both equivalences, (1) with (2) and (1) with (3). The definition of `CommonTail` requires $F$ to be bounded. `LargeSets` witnesses cardinality at least $n$ by $n$ strictly increasing indices.
+
+From the repository root run
+
+~~~sh
+cd lean
+lake build Erdos348Sparse
+lake env leanchecker --fresh Erdos348Sparse
+~~~
+
+The file imports the proof of §4 and uses no external mathematical library. The three printed axiom lists contain only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Reference
 
-[1] Jesse Geneson, [*Deletion thresholds and exponential examples for complete sequences*](https://arxiv.org/pdf/2609.25107), arXiv:2609.25107v1, 2026. See Theorems 1 and 2, Lemmas 6–8 and the two transitions in §4.3.
+[1] Jesse Geneson, [*Deletion thresholds and exponential examples for complete sequences*](https://arxiv.org/pdf/2609.25107), arXiv:2609.25107v1, 2026. See Theorems 1 and 2, Proposition 5, Lemmas 6–8 and the two transitions in §4.3.

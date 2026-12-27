@@ -19,7 +19,7 @@ A consolidated repository of verified partial results, self-contained exposition
 
 | Problem | Folder | Result | Verification |
 |---:|---|---|---|
-| **#348** | [`erdos-348-prefix-sums/`](erdos-348-prefix-sums/) | Exact criterion for central prefix intervals in complete sequences, extending [Geneson's Theorem 2](https://arxiv.org/abs/2609.25107). The uniform margin $2T-1$ is sharp for $T\ge2$. | [Lean proof](lean/Erdos348.lean) of the criterion and sufficient margin · [Python checks](erdos-348-prefix-sums/verify_348.py) of the examples |
+| **#348** | [`erdos-348-prefix-sums/`](erdos-348-prefix-sums/) | Exact criterion for central prefix intervals in complete sequences, extending [Geneson's Theorem 2](https://arxiv.org/abs/2609.25107). Sharp margin $2T-1$ for $T\ge2$ and a sparse-pair extension of Proposition 5. [Review of the original submission · PARTIAL](https://erdosproblemaday.com/submission/zj490p) | [Criterion](lean/Erdos348.lean) · [Sparse pairs in Lean](lean/Erdos348Sparse.lean) · [Python checks](erdos-348-prefix-sums/verify_348.py) of the examples |
 
 ## Expositions & Background Notes
 
@@ -35,9 +35,10 @@ Self-contained proofs and exact checks compiled alongside classical literature r
 
 ## Lean 4 Formalizations (`lean/`)
 
-Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (`37 jobs`):
+Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build`:
 
 - [`lean/Erdos348.lean`](lean/Erdos348.lean) proves `central_iff_avoids` and `fixed_margin` for every complete nondecreasing sequence of positive integers. The [sharpness construction](erdos-348-prefix-sums/PROOF.md#4-optimal-uniform-margin) is proved on paper.
+- [`lean/Erdos348Sparse.lean`](lean/Erdos348Sparse.lean) proves the [sparse-pair theorem](erdos-348-prefix-sums/PROOF.md#6-sparse-pairs-and-simultaneous-finite-deletions), including a common tail for all successful finite deletions.
 
 - [`lean/Erdos893.lean`](lean/Erdos893.lean) — checks the arithmetic ingredients of Theorem 1 (it does not prove Theorem 1 itself): `fermat_not_square`, kernel-verified proper divisors for $F_5 \dots F_{19}$ (plus $F_{21}, F_{23}$), `deficit_eq_64`, `surplus_pos`, and `b9_factor`.
 - [`lean/Erdos812.lean`](lean/Erdos812.lean) — proves `double_transfer` taking symmetry, positivity, and the blue-join inequality as hypotheses (for all $n \ge 2, h \ge 1$), plus the numerical integer inequalities `wait_L5`–`wait_L8` supporting Theorem 3 (not formal proofs of the waiting-interval bounds themselves).

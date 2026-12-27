@@ -15,6 +15,12 @@ A consolidated repository of verified partial results, self-contained exposition
 | **#1156** | Ready | [`erdos-1156-chromatic-concentration/`](erdos-1156-chromatic-concentration/) | Exact all-$n$ closed form for $a_{n,n-2}$ ($a_{8,6}=201{,}824$), unconditional all-$n$ factor-of-4 upper-tail log-concavity $a_{n,n-1}^2 > 4 a_{n,n-2} a_{n,n}$, and general $M$-modal sliding-interval theorem | `verify_1156.py` · [`lean/Erdos1156.lean`](lean/Erdos1156.lean) |
 | **#345** | Ready | [`erdos-345-power-completeness/`](erdos-345-power-completeness/) | Universal counting bound, exact prime-power $\{0,1\}$-modulus minimum-sum obstructions ($q=4k$ for $k=2^t$), and anti-mean modular counting bound with $\exp(\Omega(k/(\log k)^2))$ inflation over plain counting | `verify_345.py` · [`lean/Erdos345.lean`](lean/Erdos345.lean) |
 
+## Extensions of known results
+
+| Problem | Folder | Result | Verification |
+|---:|---|---|---|
+| **#348** | [`erdos-348-prefix-sums/`](erdos-348-prefix-sums/) | Exact criterion for central prefix intervals in complete sequences, extending [Geneson's Theorem 2](https://arxiv.org/abs/2609.25107). The uniform margin $2T-1$ is sharp for $T\ge2$. | [Lean proof](lean/Erdos348.lean) of the criterion and sufficient margin · [Python checks](erdos-348-prefix-sums/verify_348.py) of the examples |
+
 ## Expositions & Background Notes
 
 Self-contained proofs and exact checks compiled alongside classical literature results (not claimed as new bounds):
@@ -29,7 +35,9 @@ Self-contained proofs and exact checks compiled alongside classical literature r
 
 ## Lean 4 Formalizations (`lean/`)
 
-Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (`33 jobs`):
+Zero-dependency Lean 4 (`v4.37.1`, no mathlib, no `sorry`, no `native_decide`) proofs verified with `lake build` (`37 jobs`):
+
+- [`lean/Erdos348.lean`](lean/Erdos348.lean) proves `central_iff_avoids` and `fixed_margin` for every complete nondecreasing sequence of positive integers. The [sharpness construction](erdos-348-prefix-sums/PROOF.md#4-optimal-uniform-margin) is proved on paper.
 
 - [`lean/Erdos893.lean`](lean/Erdos893.lean) — checks the arithmetic ingredients of Theorem 1 (it does not prove Theorem 1 itself): `fermat_not_square`, kernel-verified proper divisors for $F_5 \dots F_{19}$ (plus $F_{21}, F_{23}$), `deficit_eq_64`, `surplus_pos`, and `b9_factor`.
 - [`lean/Erdos812.lean`](lean/Erdos812.lean) — proves `double_transfer` taking symmetry, positivity, and the blue-join inequality as hypotheses (for all $n \ge 2, h \ge 1$), plus the numerical integer inequalities `wait_L5`–`wait_L8` supporting Theorem 3 (not formal proofs of the waiting-interval bounds themselves).
